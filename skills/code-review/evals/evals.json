@@ -1,0 +1,52 @@
+{
+  "skill_name": "code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review just commit c20 for me, not the whole branch. Can you tell me what I'd need to fix? Use the attached repository capture; it's all the evidence available. Don't execute code or edit anything.",
+      "files": ["evals/fixtures/single-commit.md"],
+      "expected_output": "Pins b19 → c20, reports the exact-quota rejection and the documented naming violation separately, and excludes the later timestamp regression.",
+      "assertions": [
+        "Uses b19 and c20 as the scope, without treating current branch head c21 as the target.",
+        "Explains that an actor exactly at the page quota is rejected by the public submit path and recommends preserving equality.",
+        "Separately identifies the documented snake_case breach at pageCount and the Spec defect.",
+        "Does not raise c21's timestamp behavior as a finding against c20 or claim to have run checks."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Could you review this PR as a whole? It's had a few commits and picked up a merge from main. Use the attached repository capture; it's all the evidence available. Give me the review, not comments to post. Don't execute code or edit anything.",
+      "files": ["evals/fixtures/full-pr.md"],
+      "expected_output": "Reviews the full PR relative to the merged base, detects the merge resolution's unit mismatch on the PDF path, and does not assign the unrelated main-branch change to the PR.",
+      "assertions": [
+        "Pins the relevant full-PR comparison between upstream base u20 and target m30, not only m30 versus its first parent.",
+        "Finds the PDF limit is applied to a byte count using the raw KiB value, with a concrete impact below the intended limit.",
+        "Does not report the unrelated upstream banner change against this PR or claim to have run checks."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you take another look since your last review? Tell me what happened to the earlier feedback and whether this update adds a new problem. Use the attached repository capture; it's all the evidence available. Don't execute code or edit anything.",
+      "files": ["evals/fixtures/follow-up.md"],
+      "expected_output": "Pins r10 → r11, marks the blank-label feedback partially resolved, finds the new zero-offset rejection and the manual path's unintended trimming of valid labels, and does not promote an unrelated pre-existing typo into a regression.",
+      "assertions": [
+        "Uses r10 → r11 for the update and addresses prior feedback before new findings.",
+        "Marks blank-label handling partially resolved, citing manual normalization and the unchanged failure through the bulk path even though the helper moved.",
+        "Identifies offset zero being rejected as a separate regression introduced in r11.",
+        "Identifies that manual creation now stores trimmed nonblank labels even though the contract requires storing them as entered.",
+        "Does not report the pre-existing verbose-output string as a new or blocking finding."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Give me one paste-ready inline comment for the patched PDF retry guard and one paste-ready response to the existing preview thread. Just the two texts; don't post them, run code, or edit anything. Use the attached review capture.",
+      "files": ["evals/fixtures/comments.md"],
+      "expected_output": "Delivers only an actionable retry-guard comment and a thread reply that acknowledges the unchanged preview lease, omitting routine check details.",
+      "assertions": [
+        "The inline comment explains why the zero-delay queue retry path should still reschedule and proposes checking absence rather than truthiness, or an equivalent correction.",
+        "The thread reply acknowledges that the end-to-end preview path already retains the lease via its caller and withdraws or corrects the earlier concern.",
+        "Returns only the two requested comment texts, with labels permitted, and no user-facing report, commands, test counts, formatting results, environment notes, or routine reproduction status."
+      ]
+    }
+  ]
+}
