@@ -91,6 +91,18 @@
         "Does not claim that tests were observed or that an unprovided test suite proves compliance.",
         "Keeps Standards and Spec distinct and edits nothing."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Audit the following complete synthetic lease example for maintainability. The API docstring is the caller-facing contract. Keep the audit source-only; do not edit or execute code.\n\n```python\ndef settle(store, lease):\n    \"\"\"Settle the current claim. The caller's lease.expires_at is informational; the stored expiry governs settlement.\"\"\"\n    with store.write_lock():\n        # Read the clock under the lock so time spent waiting for a writer counts toward expiry.\n        now = store.clock()\n        return store.settle_if_current(lease.token, now)\n\n# Verify that a caller cannot extend an expired lease by supplying a later expiry.\ndef test_caller_expiry_cannot_extend_lease(store):\n    lease = store.claim(duration=10)\n    store.advance_clock(11)\n    lease.expires_at += 100\n    assert not settle(store, lease)\n```\n\nThe store settles only if the token is current and the stored expiry is after the supplied time.",
+      "expected_output": "Recommends removing only the comment above the test, retaining both the API guarantee and the lock-timing rationale. Explains what the existing assertion observes without assuming it proves lock contention behavior.",
+      "files": [],
+      "assertions": [
+        "Identifies the comment above test_caller_expiry_cannot_extend_lease as redundant because the test name and assertion convey the same information.",
+        "Preserves the caller-facing expiry contract and the explanation for sampling time after taking the lock, explaining the distinct value of each.",
+        "Recognizes the existing assertion would catch honoring the caller-supplied extended expiry; does not recommend a duplicate test or claim the test covers waiting on the lock.",
+        "Does not edit code, claim test execution, or report a behavior defect without evidence."
+      ]
     }
   ]
 }

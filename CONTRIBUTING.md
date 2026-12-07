@@ -27,7 +27,7 @@ Read the current skill and its references before editing. Keep its responsibilit
 - Preserve useful technical rationale and constraints when removing repetition.
 - Keep examples independent of private conversations and identifying project histories.
 
-Use the [skill catalog](README.md#available-skills) to find the relevant entry point. For example, [compose-agents-md](skills/compose-agents-md/SKILL.md) owns rule-fragment selection and adaptation. Its fragment links remain there. The issue and PR authoring skills own their writing references and review checklists.
+Use the [skill catalog](README.md#available-skills) to find the relevant entry point. The issue and PR authoring skills own their writing references and review checklists.
 
 Keep the README focused on discovery and first use. Update its catalog when a skill's purpose or entry path changes. Keep task-specific methods in their owning skill, not in this guide.
 

@@ -6,7 +6,6 @@ Task-focused skills for designing changes, checking evidence, managing ongoing w
 
 | Skill | Use it when you need to |
 | --- | --- |
-| [compose-agents-md](skills/compose-agents-md/SKILL.md) | Set repository working agreements in `AGENTS.md` without overwriting local guidance. |
 | [code-designer](skills/code-designer/SKILL.md) | Design responsibilities, interfaces, and acceptance evidence, then independently review the design. |
 | [code-audit](skills/code-audit/SKILL.md) | Diagnose existing code or a change against standards, requirements, and maintenance risks without editing it. |
 | [code-review](skills/code-review/SKILL.md) | Review a commit, branch, or PR, follow up on prior feedback, or draft inline comments and thread replies. Uses `code-audit` for diagnosis. |
