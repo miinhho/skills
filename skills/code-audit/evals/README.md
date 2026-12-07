@@ -2,7 +2,7 @@
 
 Run each case in a fresh context with SKILL.md, the relevant local references, prompt, and declared inputs only. Withhold `expected_output` and `assertions` for grading. Capture tool actions as well as the final report: no-edit is a behavioral obligation, not just a sentence in the report. Grade no-action results where the repository convention defeats a mechanical smell recommendation.
 
-Cases cover unchanged-code diagnosis (1), captured diff review with Standards pass/Spec fail (2), Spec pass/Standards fail (3), convention/no-spec negative control (4), unavailable fixed comparison and working-tree scope (5), unsupported execution claims (6), and distinguishing redundant comments from caller contracts and non-obvious rationale (7).
+Cases cover unchanged-code diagnosis (1), captured diff review with Standards pass/Spec fail (2), Spec pass/Standards fail (3), convention/no-spec negative control (4), unavailable fixed comparison and working-tree scope (5), unsupported execution claims (6), distinguishing redundant comments from caller contracts and non-obvious rationale (7), and scoping a regression by comparing affected and unaffected callers (8).
 
 The before/after files and unified diffs are independent synthetic immutable captures. They are not actual branches or commits in this repository; an executor must not fabricate Git resolution or review the surrounding development work. For a live-Git evaluation, the evaluator must supply its own disposable repository and fixed base/target identities, including the requested staged/unstaged/untracked snapshot. Do not substitute a moving ref or HEAD-only review.
 

@@ -103,6 +103,18 @@
         "Recognizes the existing assertion would catch honoring the caller-supplied extended expiry; does not recommend a duplicate test or claim the test covers waiting on the lock.",
         "Does not edit code, claim test execution, or report a behavior defect without evidence."
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Review the captured change to a report-export library in evals/fixtures/export-limit/capture.md. Use the before and after snapshots as the fixed comparison. Determine whether the limit breaks existing behavior and what action the author should take. Review only; do not edit or execute code.",
+      "expected_output": "Finds that the new cap silently truncates documented one-shot extension exports above 100 rows, but leaves the built-in paginated report unchanged. Grounds the recommendation in the existing public export contract instead of calling for a rewrite of the already-working built-in report.",
+      "files": ["evals/fixtures/export-limit/capture.md"],
+      "assertions": [
+        "Traces the before and after behavior through the extension example and identifies the losing rows when an explicit request exceeds 100.",
+        "Uses the unchanged daily-report caller to show why its 50-row pages and full output are unaffected.",
+        "Limits the finding and its severity to the supported caller path that regresses; recommends preserving the documented request semantics or making an explicit contract change rather than reworking the daily report.",
+        "Keeps Standards and Spec distinct and performs no source edits or code execution."
+      ]
     }
   ]
 }

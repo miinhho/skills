@@ -26,7 +26,9 @@ In a change audit, keep Standards and Spec as visibly separate conclusions: eith
 
 ## Ground and prioritize findings
 
-Read enough code to test each consequential suspicion against callers, state/lifecycle ownership, dependency direction, and repository constraints. Separate a demonstrated defect, documented-standard breach, heuristic smell, and speculative concern. An unusual shape or an AI-like style alone does not establish impact. Do not infer dead code solely from a local text search when dynamic discovery or external consumers may exist.
+Treat the diff as a starting point, not the scope of the evidence. Trace each consequential suspicion through the relevant existing callers, configuration, and contracts. In a change audit, compare what those paths did before and what they do now. Establish which consumers or workflows encounter the effect, under what conditions, and which unaffected paths limit its impact. Use that evidence to decide whether to report the finding and how strongly to recommend action.
+
+Separate a demonstrated defect, documented-standard breach, heuristic smell, and speculative concern. An unusual shape or an AI-like style alone does not establish impact. Do not infer dead code solely from a local text search when dynamic discovery or external consumers may exist.
 
 For each actionable finding include:
 
