@@ -8,6 +8,14 @@ Check whether names and control flow expose the decisions a caller needs to unde
 
 Mysterious Name, Long Function, and Large Class are useful labels for these suspicions. They are not sufficient evidence by themselves.
 
+## What would a reader lose if a comment were removed?
+
+Compare the comment with the nearby code, test names and assertions, and API documentation. Flag a comment that only narrates obvious control flow or repeats what a test already demonstrates. Keep caller-facing guarantees that are not clear from the interface, and keep reasons or constraints a maintainer cannot recover from the code alone.
+
+For example, a comment above a cancellation test that just repeats the assertion is redundant. An API doc stating that the expiry supplied by a caller is ignored explains a contract the type alone cannot show. A comment explaining why time must be sampled after acquiring a write lock prevents a change that would make expiry depend on how long a writer waited.
+
+Check whether an existing test would fail if an important guarantee changed; recommend a focused test only if that coverage is missing. If a documented guarantee disagrees with the implementation or tests, check the authoritative contract before recommending which to change.
+
 ## Does each policy have an authoritative owner?
 
 Follow a rule from its callers to the data and state it governs. Look for independent copies that can disagree, consumers that reconstruct another module's decisions, and one policy change that requires unrelated-looking edits. Also check the opposite problem: a module containing policies with different reasons to change.

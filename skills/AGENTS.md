@@ -19,5 +19,3 @@ This file applies to `skills/`. Follow [CONTRIBUTING.md](../CONTRIBUTING.md) for
 - Use independent synthetic evaluation scenarios. Do not turn private conversations or identifiable project incidents into fixtures.
 - Keep prompts and executor inputs separate from expected outcomes and grading assertions. Test the required result, not a preferred phrase or the current implementation.
 - Use disposable state for executable cases. Report actual commands and observations; distinguish setup failures from skill failures and saved state from a completed runtime transition.
-
-These agreements adapt the local `module-ownership`, `verification`, and `docs-comments` fragments. Their task-specific methods remain in the corresponding skills; this file does not require a new tracking workflow.
