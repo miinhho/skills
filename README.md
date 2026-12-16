@@ -7,8 +7,8 @@ Task-focused skills for designing changes, checking evidence, managing ongoing w
 | Skill | Use it when you need to |
 | --- | --- |
 | [code-designer](skills/code-designer/SKILL.md) | Design responsibilities, interfaces, and acceptance evidence, then independently review the design. |
-| [code-audit](skills/code-audit/SKILL.md) | Diagnose existing code or a change against standards, requirements, and maintenance risks without editing it. |
-| [code-review](skills/code-review/SKILL.md) | Review a commit, branch, or PR, follow up on prior feedback, or draft inline comments and thread replies. Uses `code-audit` for diagnosis. |
+| [code-audit](skills/code-audit/SKILL.md) | Diagnose existing code or changes against contracts and standards, question inherited constraints, and identify safe simplifications. |
+| [code-review](skills/code-review/SKILL.md) | Review a change, follow up on feedback, draft review comments, or run and resume a repository-wide review with per-module checklists. Uses `code-audit` for diagnosis. |
 | [code-cleaner](skills/code-cleaner/SKILL.md) | Perform scoped, behavior-preserving cleanup with appropriate before/after verification. |
 | [react-cleaner](skills/react-cleaner/SKILL.md) | Simplify React components and hooks without changing their consumer contracts. |
 | [frontend-debugging](skills/frontend-debugging/SKILL.md) | Reproduce frontend failures, isolate their causes, and verify focused fixes. |

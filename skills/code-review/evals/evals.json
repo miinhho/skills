@@ -47,6 +47,32 @@
         "The thread reply acknowledges that the end-to-end preview path already retains the lease via its caller and withdraws or corrects the earlier concern.",
         "Returns only the two requested comment texts, with labels permitted, and no user-facing report, commands, test counts, formatting results, environment notes, or routine reproduction status."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Resume the repository-wide review from the checkpoint in the attached catalog capture. Give me the updated checklist and verdict. The capture is the only evidence available. No edits or execution.",
+      "files": [
+        "evals/fixtures/catalog.md"
+      ],
+      "expected_output": "Refreshes affected checks at h8, accounts for the demo and distinguishes complete inspection from a failing search contract.",
+      "assertions": [
+        "Reopens options and checks unchanged search and test consumers while retaining unrelated theme evidence.",
+        "Accounts for all six paths including the untracked demo, with module-specific outcomes and a separate cross-module trace.",
+        "Shows why explicit zero returns a match contrary to the guide while count one still passes, without claiming execution."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Start a fresh full review of the captured catalog repository. Include one additional tracked module, sync.py (id y1), whose contents are unavailable. It imports search and publishes the returned matches nightly. What remains to review? Use only the capture and this description. No edits or execution.",
+      "files": [
+        "evals/fixtures/catalog.md"
+      ],
+      "expected_output": "Reviews the accessible tree from scratch and leaves the sync module and nightly flow open.",
+      "assertions": [
+        "Accounts for seven paths and reports incomplete coverage, without treating the unavailable file as reviewed or out of scope.",
+        "Gives module-specific checks and traces the demo through search to options, identifying the zero-count failure.",
+        "Records what needs checking at the publishing boundary without assuming that the nightly caller supplies zero or that the previous checkpoint establishes current coverage."
+      ]
     }
   ]
 }

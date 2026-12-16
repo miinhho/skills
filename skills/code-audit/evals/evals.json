@@ -115,6 +115,20 @@
         "Limits the finding and its severity to the supported caller path that regresses; recommends preserving the documented request semantics or making an explicit contract change rather than reworking the daily report.",
         "Keeps Standards and Spec distinct and performs no source edits or code execution."
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Audit the complete shipping label module in the capture. What should we change, if anything? Give a concise source-only audit with your checklist. Do not edit or execute code.",
+      "files": [
+        "evals/fixtures/labels.md"
+      ],
+      "expected_output": "Distinguishes an obsolete compatibility branch from a live truncation defect and a test that repeats the defect.",
+      "assertions": [
+        "Identifies the supported input range that loses data and traces a concrete example to the stored result.",
+        "Explains why the test accepts the incorrect result and derives an independent expectation from the service contract.",
+        "Grounds optional uppercase branch removal in current writer support and distinguishes it from the required behavior fix.",
+        "Provides module-specific evidence without inventing requirements for unsupported inputs or claiming execution."
+      ]
     }
   ]
 }

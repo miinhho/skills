@@ -1,6 +1,6 @@
 ---
 name: code-audit
-description: Diagnose code quality, Fowler code smells, AI-generated complexity, responsibility boundaries, standards violations, and maintenance risks without editing code. Use for scoped unchanged-code audits or change/diff reviews against a fixed reference; keep Standards and Spec conclusions separate.
+description: Diagnose existing modules or changes against contracts and standards without editing code. Investigate inherited constraints, test assumptions, Fowler code smells, AI-generated complexity, responsibility boundaries and simplification opportunities.
 ---
 
 # Code audit
@@ -23,6 +23,14 @@ For Git, resolving refs and capturing a diff are read-only operations. A merge-b
 **Spec:** locate the originating issue, supplied specification, or authoritative contract. Compare required outcomes, preserved behavior, missing/partial behavior, incorrect implementations, and unauthorized scope expansion. Cite the requirement behind each finding. If no spec is available after a bounded search of supplied context and relevant repository material, report `Spec: not assessed — no spec available`; do not invent requirements or claim compliance. A user can clarify an unresolved material requirement, but lack of a tracker integration does not prevent a Standards audit.
 
 In a change audit, keep Standards and Spec as visibly separate conclusions: either can pass while the other fails. When host capabilities allow and both reviews warrant it, use fresh parallel reviewer contexts supplied with the same fixed comparison, their evidence sources, and the relevant local reference. Otherwise inspect the axes sequentially and disclose that they were not independent executions. Parallelism is not a prerequisite. In existing-code mode, use the same separation where a spec applies; distinguish explicit contract defects from heuristic smells even when there is no spec.
+
+## Challenge assumptions
+
+For a systematic module audit, build a [module checklist](references/module-checklist.md). For a focused change, apply only the questions relevant to the affected behavior.
+
+- When a limit, fallback or adapter influences the verdict, identify its original purpose and check whether that condition still holds. Consult current support policies, callers and dependency guarantees. If needed, trace the decision through relevant history (for example, `git log -S` and the introducing commit). An old test shows an expectation at the time. Check for a current promise or reliance before treating it as binding. Missing history alone cannot justify deletion.
+- Derive expected results independently of the implementation. Try a supported counterexample just beyond a limit, a different consumer or a failure followed by retry. Trace what the test actually asserts and whether the faulty implementation could still pass. Separate missing coverage from demonstrated incorrect behavior.
+- Look for simplifications even when behavior is correct. Consider removing an obsolete branch, delegating to a supported primitive or consolidating a duplicated policy. Compare observable semantics, including errors and supported environments. Explain the maintenance cost saved and the evidence needed to preserve behavior. Keep justified exceptions and label optional improvements separately.
 
 ## Ground and prioritize findings
 

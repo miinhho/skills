@@ -1,13 +1,17 @@
 ---
 name: code-review
-description: Review a single commit, a branch or pull request, working-tree changes, or changes since a prior review. Pin the comparison, use code-audit for diagnosis, and distinguish unresolved feedback from new regressions. Use for review reports, inline PR comments, and replies to existing review threads.
+description: Review a commit, branch, pull request or working-tree change, follow up on feedback, or draft inline comments and thread replies. Start, resume or incrementally refresh a full repository review with per-module checklists and coverage tracking.
 ---
 
 # Code review
 
-Determine whether the change achieves its purpose, preserves existing contracts, and warrants action from the author. This skill owns the review scope, the status of prior feedback, and the final response. Use `code-audit` to diagnose the code and its contracts. Use `code-audit` directly to assess existing code without a proposed change, and `pr-authoring` to review or write a PR title or description.
+Choose the scope from the object of the request.
 
-Find companion skills by their registered names in the host. `code-audit` is required for change diagnosis; consult the others when relevant. If `code-audit` is unavailable, state that its diagnostic procedure was not applied and report only the scope and evidence you can verify.
+- **Change review** — follow sections 1–3 below, including for an entire PR or a follow-up on that PR.
+- **Repository review** — for systematic coverage of a whole repository, including a resumed or incremental pass, follow [the repository workflow](references/repository.md) instead of sections 1–2. Use section 3 for delivery.
+- For a focused assessment of existing code, use `code-audit` directly. Use `pr-authoring` for a PR title or description.
+
+Use the registered `code-audit` skill for diagnosis in both review modes. If unavailable, disclose the missing procedure and limit conclusions to verified evidence. For an independent review, use a fresh reviewer uninvolved in implementation when authorized and available. Supply the scope and primary sources, let the reviewer form a judgment before seeing proposed findings, and reconcile disagreements against evidence. Disclose when independence was requested but unavailable.
 
 ## 1. Establish the purpose and pin the comparison
 
@@ -30,6 +34,8 @@ In a follow-up, map earlier feedback to the current code before raising new find
 
 Apply `code-audit` in Change Audit mode. Supply the pinned comparison, sources for requirements and standards, relevant callers and contracts, and prior points to recheck. Keep **Standards** (repository rules and maintenance risks) distinct from **Spec** (requirements and preserved behavior). If no authoritative spec is available, leave Spec unassessed. Use separate reviewer contexts only when the scope or risk warrants independent review and the host supports it.
 
+When behavior changes, distinguish a supported guarantee from an incidental implementation detail. Check what would happen to a real consumer if the old behavior disappeared. For a consequential assumption shared by the patch and its tests, derive an independent example from the contract and trace both versions. State which assertion would catch the failure or what it misses.
+
 - If the validity of a proposed responsibility or state-ownership change is in question, use `code-designer` in supplied-design review mode. Do not design a new architecture as part of the review.
 - If an end-to-end test's ability to detect a regression is in question, use `e2e-verify`. Distinguish what the test observes from results of any actual execution.
 
@@ -39,7 +45,7 @@ Distinguish problems introduced or worsened by the change from pre-existing issu
 
 Apply `writing` to the requested artifact. Do not repeat the same content as both a report and comments unless asked for both.
 
-- **Review report:** Give the user the comparison, purpose, relevant prior feedback status, and separate Standards and Spec conclusions. Lead with consequential findings and give the location, condition, impact, and recommended action. Include verification and limitations when they affect the judgment. If there are no actionable findings, say so without claiming unexamined behavior passed.
+- **Review report:** Give the comparison or repository snapshot, purpose, relevant prior feedback status, and separate Standards and Spec conclusions. Lead with consequential findings and give the location, condition, impact, and recommended action. Include verification and limitations when they affect the judgment. If there are no actionable findings, say so without claiming unexamined behavior passed.
 - **Inline PR comment:** Explain what the code does under the relevant condition, why it matters, and what the author should change or clarify. Distinguish a required fix from a question or an optional suggestion.
 - **Thread reply:** Answer the question or objection raised in the thread. If the assessment changed, explain what changed it. If disagreement remains, identify the condition or interpretation at issue.
 
