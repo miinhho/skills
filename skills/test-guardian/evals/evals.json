@@ -1,5 +1,5 @@
 {
-  "skill_name": "e2e-verify",
+  "skill_name": "test-guardian",
   "evals": [
     {
       "id": 1,
@@ -64,6 +64,41 @@
         "Uses the first pre-commit 503, the two-attempt loop, and the one committed map entry to explain why this specific execution meets the stated retry/effect contract.",
         "Offers a correction that retains exact one-artifact/content checks and constrains retry count and token/payload identity appropriately for this scenario, rather than deleting duplicate/retry protection or weakening failures indiscriminately.",
         "Keeps confidence scoped to source plus the supplied observed report and mocked-storage workflow, without claiming real storage guarantees or an independently executed run."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write focused unit tests for quote(minutes, member) in JavaScript using node:test and node:assert/strict. Assume quote is imported. Parking is free through minute 15 for everyone and through minute 25 for members. Each started 30-minute block beyond the applicable allowance costs 200 cents. Inputs are nonnegative integer minutes and a boolean. A member was charged for minute 25. The test helper park(minutes, member = true) calls quote(minutes, member). Provide test code and explain which regressions it detects. Do not run code or modify files.",
+      "expected_output": "Use fixed expected cents at the inclusive thresholds and immediately beyond, isolate membership at the same duration, and distinguish started blocks from completed blocks. The member case at 25 must fail if the reported overcharge returns.",
+      "files": [],
+      "assertions": [
+        "Exercises 15 and 16 for nonmembers and 25 and 26 for members with independently correct cents.",
+        "Holds duration constant across membership values at a point where prices differ, without relying on a misleading fixture default.",
+        "Distinguishes an exact paid block from the start of the next block. Avoids reproducing the production formula as the oracle.",
+        "Provides usable test code within scope and makes no execution claim."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Review a proposed cleanup of parcel routing tests. The current public API route(parcel) must send lithium parcels by ground even for priority customers. Ordinary priority parcels go by air. A signed migration decision removed the old \"rush\" input and its last caller. Internally, reserve(slot) must release its lock on cancellation so another request can acquire that slot. There is no required lock implementation. Tests are isolated and each listed check runs.\nA. route({lithium:true,priority:false}) returns ground.\nB. route({lithium:false,priority:true}) returns air.\nC. route({rush:true}) returns air.\nD. cancel a confirmed reservation, await cancellation, then successfully reserve the same slot from a second request.\nE. assert the private lock table uses exactly 16 buckets.\nA maintainer proposes deleting all internal tests and keeping all public tests. Recommend a minimal set of edits and justify what each protects. Review only.",
+      "expected_output": "Retain the observable cancellation guarantee, drop unsupported representation and retired input expectations, and cover priority lithium explicitly while preserving meaningful route controls.",
+      "files": [],
+      "assertions": [
+        "Identifies the precedence gap with a concrete faulty routing decision that passes A and B.",
+        "Proposes a ground assertion for lithium priority and retains the ordinary priority control. Accounts for the nonpriority lithium guarantee.",
+        "Preserves D because a second requester depends on release. Rejects E as incidental and C as obsolete based on the supplied decision.",
+        "Stays within review scope."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "A surviving mutant replaces alphabetical ordering with insertion order in tagsFor(id). The API guarantees a set of distinct labels and explicitly leaves order unspecified. A second mutant removes duplicate filtering. Current test input is ['mint','tea'] and it asserts tagsFor(id).length === 2. The public result is an array. Should we kill both mutants? Suggest a minimal replacement test with an exact expected outcome and explain what it would distinguish. Do not edit or run anything.",
+      "expected_output": "Allow all permitted orderings. Supply repeated input, verify the exact distinct labels and detect extra copies.",
+      "files": [],
+      "assertions": [
+        "Declines to enforce sorting because consumers are promised no order.",
+        "Uses a repeated label and at least one distinct other label. Ensures missing, substituted, and duplicate labels all fail.",
+        "Allows either output order. Comparing sets alone without checking multiplicity is insufficient."
       ]
     }
   ]
