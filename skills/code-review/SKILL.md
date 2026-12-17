@@ -37,7 +37,7 @@ Apply `code-audit` in Change Audit mode. Supply the pinned comparison, sources f
 When behavior changes, distinguish a supported guarantee from an incidental implementation detail. Check what would happen to a real consumer if the old behavior disappeared. For a consequential assumption shared by the patch and its tests, derive an independent example from the contract and trace both versions. State which assertion would catch the failure or what it misses.
 
 - If the validity of a proposed responsibility or state-ownership change is in question, use `code-designer` in supplied-design review mode. Do not design a new architecture as part of the review.
-- If an end-to-end test's ability to detect a regression is in question, use `e2e-verify`. Distinguish what the test observes from results of any actual execution.
+- If a test's ability to detect a regression is in question, use `test-guardian` in review mode. Distinguish what the test observes from results of any actual execution.
 
 Distinguish problems introduced or worsened by the change from pre-existing issues and optional improvements. For each finding, establish the trigger, affected path, and evidence. Group symptoms with the same cause. Recommend the smallest action the evidence supports: length or superficial similarity alone does not justify splitting or extracting code. If a broader change is warranted, explain which contract or boundary a local fix cannot address.
 

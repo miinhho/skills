@@ -1,6 +1,14 @@
-# Confirmation questions and exceptions
+# Review and simplify tests
 
-Use these to resolve a candidate, not as syntax rules. Follow the actual contract and execution path.
+For a diff, compare the checks, helpers, fixtures, and configuration on both sides. Separate introduced or worsened problems from existing ones. Leave attribution open if the base is missing. Group cases sharing the same evidence and inspect their meaningful differences.
+
+For cleanup, derive the behaviors worth protecting before mapping tests to them. Ask which distinct defect each case detects and whether a valid implementation change would break it.
+
+- Keep distinct failure modes even when cases execute the same lines. Rewrite a weak check when its guarantee still matters.
+- Before removing a case, identify the retired requirement or the remaining check that catches the same defect at the needed boundary. Preserve disputed behavior while its purpose remains unclear.
+- Classify tests by what must work together. A temporary file alone says little about scope. Give test infrastructure separate coverage when its failure poses a concrete risk. Check discovery, setup, and CI before moving tests.
+
+Try to refute each concern using surrounding assertions, actual framework semantics, and the relevant contract. Use the following questions to investigate a candidate. A suspicious pattern alone is insufficient evidence.
 
 ## Pass without verification
 
@@ -37,9 +45,3 @@ Choose evidence that proves the actual promise:
 Acceptance or immediate feedback may be the entire promise. Do not invent persistence or downstream guarantees. Use the nearest authoritative interface rather than demanding internal database access.
 
 Check the expected answer's source. Computing expected and actual results through the same faulty transformation can hide a defect. Shared helpers are acceptable when independent fixtures or invariants still constrain correctness.
-
-## Runtime evidence
-
-A passing run supports only the observed scenario. Before interpreting a controlled fault, establish that it violates a sourced requirement, was exercised, and is not confounded by setup or observation errors. If the relevant check fails, it detects that fault. If the scenario passes, it misses that fault. Neither result establishes sensitivity to other faults.
-
-Distinguish infrastructure failure from a missed behavior deadline: the former leaves the claim inconclusive; the latter can contradict an explicit timing requirement.

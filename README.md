@@ -15,7 +15,7 @@ Task-focused skills for designing changes, checking evidence, managing ongoing w
 | [frontend-accessibility](skills/frontend-accessibility/SKILL.md) | Implement or review semantic UI, keyboard behavior, and focus contracts. |
 | [frontend-bundling](skills/frontend-bundling/SKILL.md) | Diagnose frontend build pipelines and verify emitted artifacts in their intended consumers. |
 | [evidence-driven-poc](skills/evidence-driven-poc/SKILL.md) | Run a focused experiment to resolve a consequential assumption. |
-| [e2e-verify](skills/e2e-verify/SKILL.md) | Verify a workflow or assess whether end-to-end tests prove their claims. |
+| [test-guardian](skills/test-guardian/SKILL.md) | Design, review, or simplify automated tests and verify whether a workflow delivers its promised result. |
 | [context-memo](skills/context-memo/SKILL.md) | Maintain ongoing work in OMP across phases, requirement changes, interruptions, or fresh contexts. |
 | [issue-authoring](skills/issue-authoring/SKILL.md) | Prepare an actionable GitHub or Jira issue before publication. |
 | [pr-authoring](skills/pr-authoring/SKILL.md) | Write or review a pull request description against the actual change and requirements. |
