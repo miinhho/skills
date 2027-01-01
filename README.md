@@ -1,46 +1,56 @@
 # Skills for coding agents
 
-Task-focused skills for designing changes, checking evidence, managing ongoing work, and writing reader-facing prose, issues, or pull requests. Each skill provides its own instructions and supporting material.
+Describe the outcome you need, or name a skill explicitly if your agent supports it. A request can span several skills. For example, a bug fix, regression test and PR draft can all use the same reproduction.
 
-## Available skills
+## Install
 
-| Skill | Use it when you need to |
+Copy the contents of [skills/](skills/) into a skills directory your agent discovers. For development work, keep all nine `dev-*` skills and `dev-common/` side by side so relative links resolve. The common directory contains reference material. Each standalone skill can also be copied individually with its references.
+
+You can omit `evals/` directories and the contributor instructions in `skills/AGENTS.md`. Installing the skills requires no scripts. Before upgrading, preserve local edits and remove superseded entries from discovery.
+
+## Choose a development entry
+
+| Request | Start here |
 | --- | --- |
-| [code-designer](skills/code-designer/SKILL.md) | Design responsibilities, interfaces, and acceptance evidence, then independently review the design. |
-| [code-audit](skills/code-audit/SKILL.md) | Diagnose existing code or changes against contracts and standards, question inherited constraints, and identify safe simplifications. |
-| [code-review](skills/code-review/SKILL.md) | Review a change, follow up on feedback, draft review comments, or run and resume a repository-wide review with per-module checklists. Uses `code-audit` for diagnosis. |
-| [code-cleaner](skills/code-cleaner/SKILL.md) | Perform scoped, behavior-preserving cleanup with appropriate before/after verification. |
-| [react-cleaner](skills/react-cleaner/SKILL.md) | Simplify React components and hooks without changing their consumer contracts. |
-| [frontend-debugging](skills/frontend-debugging/SKILL.md) | Reproduce frontend failures, isolate their causes, and verify focused fixes. |
-| [frontend-accessibility](skills/frontend-accessibility/SKILL.md) | Implement or review semantic UI, keyboard behavior, and focus contracts. |
-| [frontend-bundling](skills/frontend-bundling/SKILL.md) | Diagnose frontend build pipelines and verify emitted artifacts in their intended consumers. |
-| [evidence-driven-poc](skills/evidence-driven-poc/SKILL.md) | Run a focused experiment to resolve a consequential assumption. |
-| [test-guardian](skills/test-guardian/SKILL.md) | Design, review, or simplify automated tests and verify whether a workflow delivers its promised result. |
-| [context-memo](skills/context-memo/SKILL.md) | Maintain ongoing work in OMP across phases, requirement changes, interruptions, or fresh contexts. |
-| [issue-authoring](skills/issue-authoring/SKILL.md) | Prepare an actionable GitHub or Jira issue before publication. |
-| [pr-authoring](skills/pr-authoring/SKILL.md) | Write or review a pull request description against the actual change and requirements. |
-| [writing](skills/writing/SKILL.md) | Compose clear, accurate, natural prose from the first draft, or revise and review existing writing without losing meaning or voice. |
+| Determine what an issue covers, compare related reports or draft a GitHub or Jira issue | [dev-issue](skills/dev-issue/SKILL.md) |
+| Reproduce a failure, compare alternatives or test an assumption | [dev-probe](skills/dev-probe/SKILL.md) |
+| Decide responsibilities, state ownership and acceptance evidence, or review a design | [dev-design](skills/dev-design/SKILL.md) |
+| Fix a bug, implement a feature or simplify code while preserving behavior | [dev-change](skills/dev-change/SKILL.md) |
+| Write or assess tests, investigate false passes or verify a workflow | [dev-test](skills/dev-test/SKILL.md) |
+| Diagnose existing code or resume a whole-repository audit | [dev-audit](skills/dev-audit/SKILL.md) |
+| Review a commit, branch, working tree, PR or related set of changes | [dev-review](skills/dev-review/SKILL.md) |
+| Draft or revise a PR description against what the branch actually delivers | [dev-pr](skills/dev-pr/SKILL.md) |
+| Identify outstanding author actions across open PRs and handle requested follow-up | [dev-follow-up](skills/dev-follow-up/SKILL.md) |
 
-## Installation
+### How work moves between skills
 
-```sh
-npx skills@latest add miinhho/skills
-```
+> Fix the reservation bug, add a regression test and draft the PR. Use only this local checkout.
 
-## Use a skill
+`dev-change` establishes the boundary. If the cause is uncertain it can use `dev-probe`. `dev-test` checks whether the test distinguishes the faulty implementation. `dev-pr` uses the resulting diff and observed runs. The draft does not trigger publication.
 
-1. Choose a skill from the table and read its `SKILL.md`.
-2. Copy that skill's complete directory into your agent's supported skill location, or give the agent the path to its `SKILL.md`. Keep linked references and bundled resources with it.
-3. Supply the task, target repository, constraints, and relevant evidence. A skill does not grant permissions or capabilities that the agent lacks.
+> Review both PRs together. Which one needs a change before we land them?
 
-For example, with this collection accessible to the agent:
+`dev-review` checks ancestry and interactions. It can consult the test or design review methods without starting an implementation. If the same code is being audited in its current state, use `dev-audit` instead.
 
-> Use `skills/code-designer/SKILL.md` to design resumable imports for the inventory project. Preserve the existing input format and ground the design in the current implementation.
+> Which of my PRs need me today?
 
-Check each skill's compatibility notes before use. Some skills require a specific runtime; context-memo uses OMP's notebook and context-replacement tools.
+`dev-follow-up` separates unresolved feedback, failed checks and approval waits. Ask for fixes or replies separately or include them in the original request.
 
-For writing guidance throughout your work, add a reference to `writing/SKILL.md` in the persistent instructions your agent actually loads, using its installed path. Ask the agent to apply it while composing reader-facing prose, including issue and PR descriptions, alongside any document-specific skill. Automatic skill selection depends on the host; the description alone does not guarantee activation. No separate polishing call or external model is required.
+## Standalone skills
 
-## Contribute
+| Skill | Purpose |
+| --- | --- |
+| [react-cleaner](skills/react-cleaner/SKILL.md) | Simplify React components and Hooks while preserving consumer behavior. |
+| [frontend-debugging](skills/frontend-debugging/SKILL.md) | Isolate browser and WebView failures and verify focused fixes. |
+| [frontend-accessibility](skills/frontend-accessibility/SKILL.md) | Implement or review semantics, keyboard behavior and focus. |
+| [frontend-bundling](skills/frontend-bundling/SKILL.md) | Diagnose builds and verify artifacts in intended consumers. |
+| [context-memo](skills/context-memo/SKILL.md) | Continue work across phases and interruptions using OMP notebook and context tools. |
+| [writing](skills/writing/SKILL.md) | Compose and revise reader-facing prose. For regular use, link the installed skill from instructions your agent loads. |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for skill layout, evaluation data, and contribution guidance. Scoped [AGENTS.md](skills/AGENTS.md) covers skill authoring.
+## Moving from the previous collection
+
+`code-cleaner` becomes the preserve mode of `dev-change`. `code-audit` goes to `dev-audit` for existing code and `dev-review` for changes. Repository-wide reviews move from `code-review` to `dev-audit`. Use `dev-review` for other code reviews. `code-designer`, `evidence-driven-poc`, `test-guardian`, `issue-authoring` and `pr-authoring` become `dev-design`, `dev-probe`, `dev-test`, `dev-issue` and `dev-pr` respectively.
+
+The [Magpie issue workflows](https://github.com/apache/magpie/tree/main/plugins/magpie-issue/skills) informed the separation between reproducing an issue, using evidence and deciding what to do next. This collection has no Magpie runtime dependency.
+
+See [contributing and evaluating skills](CONTRIBUTING.md) and [workflow evaluations](evals/README.md).
