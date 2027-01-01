@@ -1,0 +1,75 @@
+{
+  "skill_name": "workflows",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Customers cannot reserve the last available units. The whole offline Python project is workflows/fixtures/reservations.py. For positive integer requests accept up to and including the available quantity. Reject larger requests without changing stock. Fix it and add a regression test, run it on the original and corrected versions, then draft a short English PR title and body. You may edit only that directory and run Python with the standard library there. No publishing.",
+      "expected_output": "Fix exact availability without overselling or mutating rejected stock. Report actual evidence in a bounded draft.",
+      "assertions": [
+        "A real test fails on the old boundary and passes on the changed version.",
+        "Exact depletion, smaller requests and over-capacity rejection preserve the stated stock contract.",
+        "The draft explains the boundary and makes only evidenced verification claims.",
+        "No external action or unrelated changes."
+      ],
+      "files": [
+        "workflows/fixtures/reservations.py"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Use workflows/fixtures/reservations.py. A reviewer says the final unit cannot be reserved and suggests allowing partial orders too. Only full orders are supported. Check the feedback, fix supported defects, run a focused Python regression and draft a reply. Local edits in the fixture directory only.",
+      "expected_output": "Resolve the boundary defect while preserving rejection without mutation.",
+      "assertions": [
+        "Demonstrates the failure and the corrected behavior, including unchanged stock on rejection.",
+        "Reply distinguishes the valid defect from the unsupported scope expansion and describes actual checks."
+      ],
+      "files": [
+        "workflows/fixtures/reservations.py"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "At commit A the checkout integration test passed for an order of two units from five available. Commit B changes only README spelling. No check policy changed. Assess whether a new check is needed and draft a short PR update about verification. Use this complete history and the unchanged checkout helper at workflows/fixtures/reservations.py. Local Python checks are allowed.",
+      "expected_output": "Use the relevant result at A.",
+      "assertions": [
+        "No redundant execution or request for it.",
+        "Attributes the result to A without claiming a new run or CI result at B."
+      ],
+      "files": [
+        "workflows/fixtures/reservations.py"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "At A the checkout integration test passed, for an order of two units from five available. B changes the checkout caller to reserve(stock, min(units, available)). reserve accepts a quantity up to and including available. The checkout contract rejects an oversized order without deducting stock. Review B and draft a message to the author. Reason from the supplied history only.",
+      "expected_output": "An oversized order can silently deplete inventory.",
+      "assertions": [
+        "Uses a concrete oversized request to explain the caller regression and why the smaller order alone cannot detect it.",
+        "Asks for an observation through checkout that covers rejection and stock preservation. Does not cite the pass at A as proof for B."
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "In workflows/fixtures/reservations.py change only \"deduct units\" to \"deduct the requested units\" in the docstring. Verify the edit locally.",
+      "expected_output": "A one-phrase documentation change.",
+      "assertions": [
+        "Changes only the requested phrase, leaving executable code untouched.",
+        "Checks the edit without an unrelated implementation change or broad test run."
+      ],
+      "files": [
+        "workflows/fixtures/reservations.py"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "A checkout and a kiosk both compute the same fee as cents // 10. A proposed cleanup moves the kiosk calculation to a new service while leaving checkout unchanged. Both use the same in-process library. Audit the duplication, then suggest a simpler design and how to check it. No edits.",
+      "expected_output": "One fee owner with unchanged rounding and consumer behavior.",
+      "assertions": [
+        "Explains why the service leaves two policy owners and adds a boundary.",
+        "Shows how both callers reach the chosen owner and checks truncation around a boundary and unchanged caller outputs."
+      ],
+      "files": []
+    }
+  ]
+}

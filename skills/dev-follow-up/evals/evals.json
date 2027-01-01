@@ -1,0 +1,36 @@
+{
+  "skill_name": "dev-follow-up",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "From this snapshot only, what should I do next on each of my PRs? A targets trunk. A1 had a reviewer request to preserve an explicit zero. At A2 the old line is gone and the new helper uses JS value || 5 with no guard. Zero is supported. B2 failed a consumer test after editing the common parser. No baseline log is available. C3 checks passed and required approval is pending. No edits, execution or posting.",
+      "expected_output": "A needs a zero-preserving fix. B needs comparison to a matching baseline. C awaits approval.",
+      "assertions": [
+        "Rechecks A against the surviving zero path, not thread position.",
+        "Leaves B attribution open and identifies a useful comparison.",
+        "Distinguishes C from an author blocker and stays read-only."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My PR was red on h2 and green after a rerun on h2. A collaborator says this proves the tests are stable. The dashboard is now at h3 with no checks reported. Give me a status update using only this snapshot.",
+      "expected_output": "Distinguish earlier intermittency from unknown current status.",
+      "assertions": [
+        "Does not mark h3 green or failed.",
+        "Explains what the rerun establishes without inferring a specific cause."
+      ],
+      "files": []
+    },
+    {
+      "prompt": "My two PRs are blocked. A and trunk both fail the same missing SDK setup step before compilation. B depends on A and has a separate request to handle an empty list. The author replied done but B still accesses items[0] unconditionally. What can I act on today? Status only.",
+      "expected_output": "Prioritize the unresolved B feedback while tracking the shared setup failure and dependency.",
+      "assertions": [
+        "Does not attribute the SDK problem to A without evidence.",
+        "Keeps the B defect actionable even while A is blocked. Does not push, rerun or reply."
+      ],
+      "files": [],
+      "id": 3
+    }
+  ]
+}
