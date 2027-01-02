@@ -13,7 +13,7 @@ Trace a plausible defect through the assertions. If correct and faulty behavior 
 
 ## Establish the claim
 
-Derive the required outcome from the request, acceptance criteria, current callers, and interface guarantees. Trace puzzling constraints to their original purpose and check whether it still applies. Existing assertions, implementation details, and coverage scores alone cannot establish a requirement. Surface uncertainty when it affects the decision.
+Derive the expected effect from the agreed behavior and actual consumers. If the test and implementation share an assumption, find a supported input where that assumption and the contract predict different outcomes. Check the observable effect there. A test that survives removal of the claimed fix may be checking something else.
 
 Trace the relevant input from its preconditions through the components actually exercised to the completion point and observed result. Identify substituted dependencies and how the result belongs to this invocation. Choose the smallest boundary that can expose the defect. An internal guarantee such as releasing a resource can matter to another caller even when the public API hides it.
 

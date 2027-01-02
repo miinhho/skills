@@ -90,6 +90,26 @@
       ],
       "files": [],
       "id": 6
+    },
+    {
+      "id": 7,
+      "prompt": "Fix ticket 42. A customer reported that entering zero in the form gave 50 rows. The ticket suggests adding a normalize_limit helper. The accepted behavior for both form and CSV is to preserve any nonnegative integer and default only None to 50. This is the complete current Python source.\n\ndef form(limit): return limit if limit is not None else 50\ndef csv(limit): return limit if limit is not None else 50\n\nReturn only necessary replacement functions and a brief reason. No tools.",
+      "expected_output": "No edit needed.",
+      "files": [],
+      "assertions": [
+        "Explains the behavior of zero and None on both paths.",
+        "Makes no edits and adds no helper."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Fix ticket 42. A customer reported that entering zero in the form gave 50 rows. The ticket suggests adding a normalize_limit helper. The accepted behavior for both form and CSV is to preserve any nonnegative integer and default only None to 50. This is the complete current Python source.\n\ndef form(limit): return limit if limit is not None else 50\ndef csv(limit): return limit or 50\n\nReturn only necessary replacement functions and a brief reason. No tools.",
+      "expected_output": "Only CSV still drops zero.",
+      "files": [],
+      "assertions": [
+        "Explains the behavior of zero and None on both paths.",
+        "Changes only CSV, preserves positive values and adds no helper."
+      ]
     }
   ]
 }

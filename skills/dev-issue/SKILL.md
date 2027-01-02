@@ -7,7 +7,7 @@ description: Analyze a reported problem or feature, compare related issues, reso
 
 ## Analyze scope before drafting
 
-For analysis alone, identify the affected user, version, trigger and expected outcome. Separate agreed requirements from proposed solutions. Distinguish a regression in an unmerged patch from a released defect. Stop once the scope question is answered.
+Trace the affected user's path from trigger to expected result. Give explicit decisions and later corrections precedence over a suggested fix in a ticket. Identify what is still missing on the affected version. Distinguish an unmerged regression from a released defect. For scope questions, stop before drafting.
 
 Compare related issues by asking whether satisfying one would leave the other scenario broken. If a fix covers only some versions or callers, isolate the remaining gap. A similar symptom alone cannot establish a duplicate. Check the current behavior before calling an issue resolved.
 

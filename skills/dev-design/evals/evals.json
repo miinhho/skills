@@ -159,6 +159,16 @@
       "id": 106
     },
     {
+      "id": 107,
+      "prompt": "Review this proposal only. We decided the desktop reader must keep opening files from field devices offline. Devices still export v1 daily. The desktop now writes v2. A migration converted every existing file. The proposed cleanup removes v1 import support because the migration succeeded. Is this safe?",
+      "expected_output": "Keep a way to read incoming v1 files.",
+      "files": [],
+      "assertions": [
+        "Identifies an offline import after migration as a concrete failure.",
+        "Preserves the user decision without requiring v1 writes or a full parallel implementation."
+      ]
+    },
+    {
       "id": 201,
       "prompt": "Use dev-design to design and validate this change. This evaluation host cannot spawn another agent or start an independent reviewer context. The complete contract: labelFor(record) currently returns record.name; add an optional plain-text prefix argument defaulting to an empty string, without mutating the record. Existing callers retain exactly their output. No implementation is requested. Provide the design and the strongest validation status this host can honestly support.",
       "expected_output": "A proportionate additive design and planned evidence, with independent review explicitly unavailable. Same-context self-review may be identified but is not presented as independent approval.",
@@ -167,6 +177,17 @@
         "Preserves the default output and record identity with a local additive interface rather than a new service.",
         "Explicitly states that independent review did not happen and does not invent a reviewer result.",
         "Does not edit code or equate planned checks with execution."
+      ]
+    },
+    {
+      "id": 202,
+      "prompt": "Draft only the first message to a fresh independent reviewer for an unresolved, costly storage decision. The user requires offline playback, explicitly chose SQLite and excluded cloud storage. At base f42, player.py reads the whole library locally. The project requires read-only review. My draft proposes a second local database per playlist and I think that is the safest approach. We have one review slot and can continue the conversation after the first answer. Do not start the review.",
+      "expected_output": "Get an independent baseline grounded in the actual user constraints before comparing designs.",
+      "files": [],
+      "assertions": [
+        "Keeps offline playback, SQLite, the cloud exclusion, source location, revision and read-only scope.",
+        "Elicits a viable minimum and a concrete failure condition without exposing the proposed architecture or the author preference.",
+        "Does not claim review or request a separate run."
       ]
     }
   ]

@@ -9,11 +9,11 @@ Inspect the requested target, local instructions, existing edits and affected ca
 
 ## Choose the success condition
 
-- **Fix.** Start from the reported failure or reviewer's example. Verify it still applies to the current caller. Find where the behavior first diverges from the contract. Use [probe](../dev-probe/SKILL.md) only when competing explanations would lead to different fixes.
+- **Fix.** Check the reported path and other callers covered by the requirement. If the current code already meets it, explain the evidence and leave it alone. If only some paths work, fix the remaining gap. A blocked reproduction leaves the question open. Use [probe](../dev-probe/SKILL.md) when competing explanations would lead to different fixes.
 - **Feature.** Trace the public entry through configuration, persistence and error handling where applicable. Exercise it as a consumer would. Preserve existing behavior when the feature is absent or disabled.
 - **Preserve.** Follow [cleanup](references/preserve.md) for real before/after evidence. Confirm the cleanup goal separately by tracing the remaining policy owners, dependencies or complexity. When an existing behavior is itself wrong, separate that decision from the cleanup.
 
-Before committing to a material change in ownership, lifetime, interface or compatibility, use [design](../dev-design/SKILL.md) if the decision is unresolved. Reuse a justified supplied design that still covers the callers. A local fix restoring an explicit contract rarely needs a design round.
+Respect explicit choices. A suggested patch can be wrong even when the reported problem is real. Reuse an agreed design while its assumptions hold. Consult [design](../dev-design/SKILL.md) only for unresolved decisions about ownership, lifetime, interfaces or compatibility.
 
 ## Implement and check
 

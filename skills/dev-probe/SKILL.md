@@ -11,7 +11,7 @@ Use existing observations when they settle the question. For read-only analysis 
 
 Reduce a reported failure while preserving its version, starting state, trigger and failure signal. Distinguish the same defect, a different failure, no failure under these conditions and setup that never reached the behavior. Compare versions under matching conditions before attributing a fix. When a regression test is requested, reuse the smallest reproducer and explain any adaptations that affect [test design](../dev-test/references/design.md).
 
-For a hypothesis choose an observation that would differ between explanations. Equal return values can hide extra calls or a lost side effect. Separate the mechanism observed from any downstream effect that would need more evidence.
+Choose an observation that distinguishes explanations and would change the next decision. Equal return values can hide extra calls or lost effects. If either outcome leads to the same action, skip the experiment unless the measurement itself was requested.
 
 ## Frame the experiment
 
