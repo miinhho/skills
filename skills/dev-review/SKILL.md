@@ -36,7 +36,7 @@ In a follow-up, map earlier feedback to the current code before raising new find
 
 Apply [diagnosis](../dev-common/diagnosis.md) in Change Audit mode. Supply the pinned comparison, sources for requirements and standards, relevant callers and contracts, and prior points to recheck. Keep **Standards** (repository rules and maintenance risks) distinct from **Spec** (requirements and preserved behavior). If no authoritative spec is available, leave Spec unassessed. Use separate reviewer contexts only when the scope or risk warrants independent review and the host supports it.
 
-When behavior changes, distinguish a supported guarantee from an incidental implementation detail. Check what would happen to a real consumer if the old behavior disappeared. For a consequential assumption shared by the patch and its tests, derive an independent example from the contract and trace both versions. State which assertion would catch the failure or what it misses.
+Check the user-visible effect against the accepted requirement, even when the patch, ticket and tests agree on a solution. Trace a counterexample through both versions. If the requirement was corrected, revisit the callers and assertions that relied on the old premise. Distinguish an incidental detail from a guarantee a consumer still needs.
 
 - If the validity of a proposed responsibility or state-ownership change is in question, use [design](../dev-design/SKILL.md) in supplied-design review mode. Do not design a new architecture as part of the review.
 - If a plausible regression would escape existing checks, use [test review](../dev-test/references/review.md) to identify the smallest input and observation that expose it. Label unexecuted examples clearly.

@@ -1,6 +1,6 @@
 # Independent review method
 
-Review the proposed design before implementation planning, in a separate reviewer context from the designer.
+Review decisions that could change the user outcome. If the request asks why a choice was made, explain the original evidence and assumptions first. A question alone does not authorize redesign or an experiment.
 
 Read the original request and relevant project context. Independently inspect available code, callers, tests, and contracts that bear on the design's consequential claims; the proposed design is not its own evidence. Where implementation is absent, evaluate proposed responsibilities against requirements and external contracts. Distinguish observed implementation, required contracts, and evidenced historical rationale. State missing material that limits the review.
 
@@ -10,7 +10,7 @@ Answer these questions with concrete evidence:
 2. Does its account of the available system match the evidence? Are existing and proposed responsibilities clearly distinguished, including state and lifecycle ownership, delegation, and caller expectations? Would an omitted path or constraint change the decision?
 3. Would the proposed behavior and interactions produce the desired outcome? Challenge assumptions or alternative explanations that could break that connection.
 4. Does the change belong with the responsibility it serves? Check for duplicated rules, competing state owners, leaked internal details, and responsibilities shifted to callers without justification. Are retained or changed interfaces and boundaries justified by the goal and existing constraints?
-5. Is the scope sufficient and proportionate across affected callers and dependencies? Are deliberate contract changes explicit and preserved guarantees accounted for? Wider restructuring needs a reason tied to the goal.
+5. Which consumer needs the added complexity? For example, distinguish a one-time conversion of existing data from an ongoing source of older inputs. Compare the simplest alternative on that same path, including failure and recovery. Preserve explicit constraints.
 6. Can the acceptance evidence establish the actual claimed outcome and relevant preserved behavior through appropriate boundaries? Expected results must come from the goal or contract, and observations must distinguish success from a plausible unsuccessful change.
 
 Scale scrutiny to the consequences of the decisions. Check that evidence fits the claim and that planned checks are distinguished from observed results. For unresolved assumptions, assess the impact, validation timing, and response if false. A feasible check during implementation can be sufficient when the decision remains safely reversible.

@@ -25,7 +25,7 @@ In a change audit, keep Standards and Spec as visibly separate conclusions: eith
 
 For a systematic module audit, build a [module checklist](module-checklist.md). For a focused change, apply only the questions relevant to the affected behavior.
 
-- When a limit, fallback or adapter influences the verdict, identify its original purpose and check whether that condition still holds. Consult current support policies, callers and dependency guarantees. If needed, trace the decision through relevant history (for example, `git log -S` and the introducing commit). An old test shows an expectation at the time. Check for a current promise or reliance before treating it as binding. Missing history alone cannot justify deletion.
+- When a limit, fallback or adapter matters, identify the consumer or policy that requires it today. Check history only if the original rationale affects the decision. If a premise proves false, follow it to other affected policies, callers and tests. Missing history alone cannot justify deletion.
 - Derive expected results independently of the implementation. Try a supported counterexample just beyond a limit, a different consumer or a failure followed by retry. Trace what the test actually asserts and whether the faulty implementation could still pass. Separate missing coverage from demonstrated incorrect behavior.
 - Look for simplifications even when behavior is correct. Consider removing an obsolete branch, delegating to a supported primitive or consolidating a duplicated policy. Compare observable semantics, including errors and supported environments. Explain the maintenance cost saved and the evidence needed to preserve behavior. Keep justified exceptions and label optional improvements separately.
 

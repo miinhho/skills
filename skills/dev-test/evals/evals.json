@@ -110,6 +110,16 @@
         "Does not invent a duplicate or a successful once-only guarantee."
       ],
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "The accepted rule is that a reservation expires exactly at its deadline. Both the implementation and the test helper use now > deadline. The suite checks one second before and one second after and passes. Review this evidence using only the supplied facts.",
+      "expected_output": "Both share a bad boundary assumption.",
+      "files": [],
+      "assertions": [
+        "Derives the equality result from the rule independently and identifies the missing case.",
+        "Explains why the existing passes do not settle the boundary and does not claim execution."
+      ]
     }
   ]
 }
